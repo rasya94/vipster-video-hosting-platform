@@ -28,7 +28,7 @@
     </section>
 
     @if ($videos->isEmpty())
-        <div class="empty">No videos yet.</div>
+        <div class="empty">@include('partials.logo', ['size' => 72])No videos yet.</div>
     @else
         <div class="grid">
             @foreach ($videos as $video)

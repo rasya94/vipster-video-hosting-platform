@@ -24,6 +24,7 @@
 
     @if ($videos->isEmpty())
         <div class="empty">
+            @include('partials.logo', ['size' => 72])
             @if ($q !== '')
                 No videos match “{{ $q }}”.
             @elseif ($tab === 'following')
