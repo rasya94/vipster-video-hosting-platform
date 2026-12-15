@@ -25,4 +25,4 @@ Vipster kami buat sebagai proyek akhir mata kuliah Pemrograman Berbasis Kerangka
 | Statistik video | Tontonan, suka, tidak suka, jumlah komentar |
 | Data kreator | Nama kanal, email, bio, avatar, jumlah pelanggan |
 | Pemutar video | Rasio 16:9; video vertikal diberi bingkai hitam di sisi kiri dan kanan |
-| Server | VPS dengan RAM 1 GB dan penyimpanan 20 GB, domain DuckDNS |
+| Server | VPS dengan RAM 1 GB dan penyimpanan 20 GB, domain `dynu.com` |
