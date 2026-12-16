@@ -17,17 +17,6 @@
             <span>{{ config('app.name') }}</span>
         </a>
 
-        <nav class="topnav" aria-label="Main">
-            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'on' : '' }}" title="Home" aria-label="Home">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="{{ route('home', ['tab' => 'following']) }}" title="Following" aria-label="Following">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="{{ route('videos.create') }}" class="{{ request()->routeIs('videos.create') ? 'on' : '' }}" title="Upload" aria-label="Upload">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </a>
-        </nav>
 
         <div class="account">
             @auth
@@ -58,12 +47,15 @@
                     </a>
                 @endforeach
             </div>
-            <a href="{{ route('videos.create') }}" class="rail-upload" title="Upload a video" aria-label="Upload a video">
-                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2.5 12 5l3-2.5M12 9.5v7M8.5 13h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </a>
         </aside>
     </div>
 </div>
+@unless (request()->routeIs('videos.create'))
+    <a href="{{ route('videos.create') }}" class="create-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        Create
+    </a>
+@endunless
 @stack('scripts')
 </body>
 </html>

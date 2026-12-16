@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class ReactionController extends Controller
 {
-    /** Like or dislike; pressing the same button again removes the reaction. */
+    /** Like or dislike; re-press = undo. */
     public function store(Request $request, Video $video)
     {
         $value = $request->validate(['type' => 'required|in:like,dislike'])['type'] === 'like'

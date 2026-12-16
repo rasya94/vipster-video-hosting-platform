@@ -5,6 +5,7 @@ use App\Http\Controllers\ChannelController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReactionController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\VideoController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/channels/{user}/subscribe', [ChannelController::class, 'subscribe'])->name('channels.subscribe');
     Route::get('/settings/profile', [ChannelController::class, 'edit'])->name('profile.edit');
     Route::put('/settings/profile', [ChannelController::class, 'update'])->name('profile.update');
+
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/download', [ReportController::class, 'download'])->name('reports.download');
 });
 
 Route::get('/videos/{video}', [VideoController::class, 'show'])->name('videos.show');

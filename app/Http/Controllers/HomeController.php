@@ -11,19 +11,23 @@ class HomeController extends Controller
     {
         $q = trim((string) $request->query('q'));
         $tab = $request->query('tab', 'for-you');
+        $topic = (string) $request->query('topic');
+        $topic = isset(Video::TOPICS[$topic]) ? $topic : null; // ignore unknown topics
+
+        $base = Video::withStats()->when($topic, fn ($query) => $query->where('topic', $topic));
 
         if ($q !== '') {
-            $videos = Video::withStats()->search($q)->latest()->paginate(24)->withQueryString();
+            $videos = $base->search($q)->latest()->paginate(24)->withQueryString();
         } elseif ($tab === 'following' && $request->user()) {
             $ids = $request->user()->subscriptions()->pluck('users.id');
-            $videos = Video::withStats()->whereIn('user_id', $ids)->latest()->paginate(24)->withQueryString();
+            $videos = $base->whereIn('user_id', $ids)->latest()->paginate(24)->withQueryString();
         } elseif ($tab === 'latest') {
-            $videos = Video::withStats()->latest()->paginate(24)->withQueryString();
+            $videos = $base->latest()->paginate(24)->withQueryString();
         } else {
             $tab = 'for-you';
-            $videos = Video::recommended();
+            $videos = Video::recommended(topic: $topic);
         }
 
-        return view('home', compact('videos', 'q', 'tab'));
+        return view('home', ['videos' => $videos, 'q' => $q, 'tab' => $tab, 'topic' => $topic, 'topics' => Video::TOPICS]);
     }
 }

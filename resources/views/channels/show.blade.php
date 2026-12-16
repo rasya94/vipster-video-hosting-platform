@@ -20,6 +20,7 @@
         <div class="channel-actions">
             @if (auth()->id() === $channel->id)
                 <a class="btn-ghost" href="{{ route('profile.edit') }}">Edit profile</a>
+                <a class="btn-ghost" href="{{ route('reports.index') }}">Reports</a>
                 <a class="btn" href="{{ route('videos.create') }}">Upload</a>
             @else
                 @include('partials.subscribe-button')
