@@ -21,7 +21,7 @@ Vipster kami buat sebagai proyek akhir mata kuliah Pemrograman Berbasis Kerangka
 | Tampilan | Blade dan CSS biasa, tanpa proses build npm |
 | Batas unggah | 10 MB per file |
 | Format | Video (MP4, WebM, Ogg), gambar (JPG, PNG, GIF, WebP), audio (MP3) |
-| Topik | 19 topik kreatif, misalnya 3D Art, Animation, dan Motion Graphics, masing-masing dengan warna sendiri |
+| Topik | 22 topik kreatif, misalnya 3D Art, Animation, dan Motion Graphics, masing-masing dengan warna sendiri |
 | Data karya | Thumbnail, judul, deskripsi, topik, kreator, durasi |
 | Laporan statistik | Halaman Reports menampilkan total *view*, skor *vote*, komentar, dan pelanggan, plus grafik batang *view* per karya dan per topik, dengan filter periode dari hari ini sampai tiga tahun terakhir. Laporan resmi bisa diunduh sebagai PDF, dibuat di server dengan DomPDF |
 | Komentar koordinat | Pin komentar di titik tertentu pada gambar, atau pada detik tertentu di video dan audio. Basis data hanya menyimpan angka X, Y, detik, dan teks komentar |
