@@ -23,9 +23,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/upload', [VideoController::class, 'create'])->name('videos.create');
     Route::post('/videos', [VideoController::class, 'store'])->name('videos.store');
+    Route::get('/videos/{video}/edit', [VideoController::class, 'edit'])->name('videos.edit');
+    Route::put('/videos/{video}', [VideoController::class, 'update'])->name('videos.update');
     Route::delete('/videos/{video}', [VideoController::class, 'destroy'])->name('videos.destroy');
     Route::post('/videos/{video}/react', [ReactionController::class, 'store'])->name('videos.react');
     Route::post('/videos/{video}/comments', [CommentController::class, 'store'])->name('comments.store');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 
     Route::post('/channels/{user}/subscribe', [ChannelController::class, 'subscribe'])->name('channels.subscribe');
     Route::get('/settings/profile', [ChannelController::class, 'edit'])->name('profile.edit');

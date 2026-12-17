@@ -72,6 +72,26 @@ class VideoController extends Controller
         ]);
     }
 
+    public function edit(Request $request, Video $video)
+    {
+        abort_unless($video->user_id === $request->user()->id, 403);
+
+        return view('videos.edit', ['video' => $video, 'topics' => Video::TOPICS]);
+    }
+
+    public function update(Request $request, Video $video)
+    {
+        abort_unless($video->user_id === $request->user()->id, 403);
+
+        $video->update($request->validate([
+            'title' => 'required|string|max:100',
+            'description' => 'nullable|string|max:5000',
+            'topic' => ['required', Rule::in(array_keys(Video::TOPICS))],
+        ]));
+
+        return redirect()->route('videos.show', $video);
+    }
+
     public function destroy(Request $request, Video $video)
     {
         abort_unless($video->user_id === $request->user()->id, 403);

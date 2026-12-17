@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
 use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -21,6 +22,16 @@ class CommentController extends Controller
         ]);
 
         $video->comments()->create(['user_id' => $request->user()->id] + $data);
+
+        return back();
+    }
+
+    /** The commenter or the post's owner can delete a comment. */
+    public function destroy(Request $request, Comment $comment)
+    {
+        abort_unless(in_array($request->user()->id, [$comment->user_id, $comment->video->user_id], true), 403);
+
+        $comment->delete();
 
         return back();
     }

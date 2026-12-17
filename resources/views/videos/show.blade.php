@@ -70,6 +70,7 @@
                         </button>
                     </form>
                     @if (auth()->id() === $video->user_id)
+                        <a class="pill" href="{{ route('videos.edit', $video) }}">Edit</a>
                         <form method="POST" action="{{ route('videos.destroy', $video) }}" onsubmit="return confirm('Delete this video? This cannot be undone.')">
                             @csrf @method('DELETE')
                             <button class="pill danger" type="submit">Delete</button>
@@ -127,6 +128,12 @@
                                     <button type="button" class="time-badge" data-time="{{ $comment->at_second }}" title="Jump to this moment">{{ $comment->timeLabel() }}</button>
                                 @endif
                                 <span class="muted">{{ $comment->created_at->diffForHumans() }}</span>
+                                @if (in_array(auth()->id(), [$comment->user_id, $video->user_id], true))
+                                    <form method="POST" action="{{ route('comments.destroy', $comment) }}" class="comment-delete" onsubmit="return confirm('Delete this comment?')">
+                                        @csrf @method('DELETE')
+                                        <button type="submit">Delete</button>
+                                    </form>
+                                @endif
                             </div>
                             <p>{!! nl2br(e($comment->body)) !!}</p>
                         </div>

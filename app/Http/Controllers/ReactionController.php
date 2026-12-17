@@ -11,9 +11,7 @@ class ReactionController extends Controller
     /** Like or dislike; re-press = undo. */
     public function store(Request $request, Video $video)
     {
-        $value = $request->validate(['type' => 'required|in:like,dislike'])['type'] === 'like'
-            ? Reaction::LIKE : Reaction::DISLIKE;
-
+        $value = $request->validate(['type' => 'required|in:like,dislike'])['type'] === 'like'? Reaction::LIKE : Reaction::DISLIKE;
         $existing = $video->reactions()->where('user_id', $request->user()->id)->first();
 
         if ($existing?->value === $value) {

@@ -236,6 +236,21 @@ class VideoAppTest extends TestCase
             ->assertHeader('Content-Disposition', 'attachment; filename=vipster-report-'.Str::slug($author->name).'-this-month-'.now('Asia/Jakarta')->format('Y-m-d').'.pdf');
     }
 
+    public function test_only_owner_can_edit_title_description_and_topic(): void
+    {
+        $author = User::factory()->create();
+        $video = $this->makeVideo($author, 'Old title', 'music');
+        $changes = ['title' => 'New title', 'description' => 'New words', 'topic' => 'drawing'];
+
+        $this->actingAs(User::factory()->create())->get("/videos/{$video->id}/edit")->assertForbidden();
+        $this->put("/videos/{$video->id}", $changes)->assertForbidden();
+
+        $this->actingAs($author)->get("/videos/{$video->id}/edit")->assertOk()->assertSee('Old title');
+        $this->put("/videos/{$video->id}", ['title' => 'x', 'topic' => 'not-a-topic'])->assertSessionHasErrors('topic');
+        $this->put("/videos/{$video->id}", $changes)->assertRedirect("/videos/{$video->id}");
+        $this->assertSame($changes, $video->fresh()->only('title', 'description', 'topic'));
+    }
+
     public function test_only_owner_can_delete(): void
     {
         $author = User::factory()->create();
