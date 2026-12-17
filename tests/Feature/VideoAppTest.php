@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Comment;
 use App\Models\User;
 use App\Models\Video;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -249,6 +250,20 @@ class VideoAppTest extends TestCase
         $this->put("/videos/{$video->id}", ['title' => 'x', 'topic' => 'not-a-topic'])->assertSessionHasErrors('topic');
         $this->put("/videos/{$video->id}", $changes)->assertRedirect("/videos/{$video->id}");
         $this->assertSame($changes, $video->fresh()->only('title', 'description', 'topic'));
+    }
+
+    public function test_admin_can_delete_any_post_and_comment(): void
+    {
+        $video = $this->makeVideo(User::factory()->create());
+        $comment = $video->comments()->create(['user_id' => User::factory()->create()->id, 'body' => 'spam']);
+        $admin = User::factory()->create();
+
+        $this->actingAs($admin)->delete("/comments/{$comment->id}")->assertForbidden();
+
+        $this->artisan('user:admin', ['email' => $admin->email])->assertSuccessful();
+        $this->actingAs($admin->fresh())->delete("/comments/{$comment->id}")->assertRedirect();
+        $this->delete("/videos/{$video->id}")->assertRedirect();
+        $this->assertSame([0, 0], [Comment::count(), Video::count()]);
     }
 
     public function test_only_owner_can_delete(): void

@@ -26,10 +26,10 @@ class CommentController extends Controller
         return back();
     }
 
-    /** The commenter or the post's owner can delete a comment. */
+    /** The commenter, the post's owner or an admin can delete a comment. */
     public function destroy(Request $request, Comment $comment)
     {
-        abort_unless(in_array($request->user()->id, [$comment->user_id, $comment->video->user_id], true), 403);
+        abort_unless(in_array($request->user()->id, [$comment->user_id, $comment->video->user_id], true) || $request->user()->is_admin, 403);
 
         $comment->delete();
 

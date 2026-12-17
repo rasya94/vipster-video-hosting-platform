@@ -92,13 +92,14 @@ class VideoController extends Controller
         return redirect()->route('videos.show', $video);
     }
 
+    /** The owner or an admin can delete a post. */
     public function destroy(Request $request, Video $video)
     {
-        abort_unless($video->user_id === $request->user()->id, 403);
+        abort_unless($video->user_id === $request->user()->id || $request->user()->is_admin, 403);
 
         Storage::disk('public')->delete(array_unique([$video->media_path, $video->thumbnail_path]));
         $video->delete();
 
-        return redirect()->route('channels.show', $request->user());
+        return redirect()->route('channels.show', $video->user_id);
     }
 }
